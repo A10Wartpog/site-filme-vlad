@@ -1,0 +1,7 @@
+graphify-out/
+js/config.js
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.gitattributes
+.graphifyignore
