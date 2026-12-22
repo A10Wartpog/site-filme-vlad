@@ -1,0 +1,5 @@
+.accent { color: #ffc107; }
+.search { max-width: 20rem; }
+.poster { aspect-ratio: 2 / 3; object-fit: cover; }
+.biography { white-space: pre-line; }
+.tmdb-logo { width: 6rem; }

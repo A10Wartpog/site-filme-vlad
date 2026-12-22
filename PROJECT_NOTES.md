@@ -7,3 +7,12 @@
 - Added the ponytail plugin, which keeps the code minimal.
 
 Screenshot: `CLAUDE.md` (project rules), `.claude/settings.json` (plugin setup).
+
+## Movie browsing (first version)
+- Home page with popular movies, title search, genre filter and sorting by popularity, rating or release date.
+- Movie page with poster, rating, release date, genres, description and main cast.
+- Actor page with photo, birth date, biography and filmography.
+- All text is in Romanian; data comes from the TMDB API. Runs by opening `index.html`.
+- Checked with test data; not yet with the real API.
+
+Screenshot: `index.html` (page structure), `js/app.js` (data loading and navigation), `css/style.css` (styling).
