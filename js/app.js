@@ -86,9 +86,10 @@ function app() {
       const params = { sort_by: this.sort, with_genres: this.genre };
       // Fără un număr minim de voturi, filmele cu un singur vot de 10 ar fi primele.
       if (this.sort === 'vote_average.desc') params['vote_count.gte'] = 200;
-      // Excludem filmele care nu au apărut încă.
+      // Excludem filmele care nu au apărut încă și pe cele aproape fără voturi.
       if (this.sort === 'primary_release_date.desc') {
         params['primary_release_date.lte'] = new Date().toISOString().slice(0, 10);
+        params['vote_count.gte'] = 10;
       }
       return params;
     },

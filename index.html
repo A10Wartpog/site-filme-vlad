@@ -13,7 +13,7 @@
 <body class="d-flex flex-column min-vh-100" x-data="app()">
   <header class="navbar border-bottom">
     <div class="container gap-2">
-      <a class="navbar-brand accent fw-bold fs-3" href="#/">🍿 PopcornIt!</a>
+      <a class="navbar-brand accent fw-bold fs-3" href="#/" @click="query = ''">🍿 PopcornIt!</a>
       <input class="form-control search" type="search" placeholder="Caută un film..." aria-label="Caută un film"
              x-model.debounce.400ms="query">
     </div>
@@ -65,7 +65,7 @@
           <p x-text="movie.overview || 'Descriere indisponibilă în română.'"></p>
           <h2 class="h4" x-show="movie.credits.cast.length">Distribuție</h2>
           <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3">
-            <template x-for="actor in movie.credits.cast.slice(0, 12)" :key="actor.id">
+            <template x-for="actor in movie.credits.cast.slice(0, 12)" :key="actor.credit_id">
               <a class="col text-center text-decoration-none" :href="'#/actor/' + actor.id">
                 <template x-if="actor.profile_path">
                   <img class="img-fluid rounded mb-1" :src="image(actor.profile_path, 185)" alt="">
@@ -102,7 +102,7 @@
         <div class="col">
           <a class="card h-100 text-decoration-none" :href="'#/film/' + film.id">
             <template x-if="film.poster_path">
-              <img class="card-img-top poster" :src="image(film.poster_path, 342)" alt="">
+              <img class="card-img-top poster" loading="lazy" :src="image(film.poster_path, 342)" alt="">
             </template>
             <template x-if="!film.poster_path">
               <div class="poster d-flex align-items-center justify-content-center text-secondary">Fără imagine</div>

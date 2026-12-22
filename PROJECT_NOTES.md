@@ -16,3 +16,12 @@ Screenshot: `CLAUDE.md` (project rules), `.claude/settings.json` (plugin setup).
 - Checked with test data; not yet with the real API.
 
 Screenshot: `index.html` (page structure), `js/app.js` (data loading and navigation), `css/style.css` (styling).
+
+## Movie browsing: tested with real data
+- Added the TMDB API key in `js/config.js` (not uploaded to GitHub).
+- Tested popular list, genre filter, all sort options, search, movie page, actor page and the error message.
+- "Newest" now shows only released movies with at least 10 votes, to hide near-empty entries.
+- Clicking the logo clears the search; posters load as you scroll.
+- Reviewed with ponytail; fixed a cast list problem with actors listed twice.
+
+Screenshot: the running `index.html` (home page, search results, a movie page, an actor page), and `js/app.js`.
