@@ -16,16 +16,19 @@
     <div class="container gap-2">
       <a class="navbar-brand accent fw-bold fs-3" href="#/" @click="query = ''">🍿 PopcornIt!</a>
       <!-- Pe telefon, meniul devine o bară fixă în partea de jos. -->
-      <nav class="navbar-nav tabs flex-row gap-2 me-md-auto">
-        <a class="nav-link" href="#/" :class="{ active: page === 'home' }" @click="query = ''">Filme</a>
-        <a class="nav-link" href="#/actori" :class="{ active: page === 'actori' }" @click="query = ''">Actori</a>
-        <a class="nav-link" href="#/despre" :class="{ active: page === 'despre' }">Despre</a>
+      <nav class="navbar-nav tabs" :style="{ '--tab': tab }">
+        <a class="nav-link" href="#/" :class="{ active: tab === 0 }" @click="query = ''">Filme</a>
+        <a class="nav-link" href="#/actori" :class="{ active: tab === 1 }" @click="query = ''">Actori</a>
+        <a class="nav-link" href="#/despre" :class="{ active: tab === 2 }">Despre</a>
       </nav>
-      <input class="form-control search" type="search" :placeholder="page === 'actori' ? 'Caută un actor...' : 'Caută un film...'"
-             :aria-label="page === 'actori' ? 'Caută un actor' : 'Caută un film'"
-             x-model.debounce.400ms="query">
     </div>
   </header>
+
+  <div class="container pt-3 pt-md-4" role="search" x-show="page === 'home' || page === 'actori'">
+    <input class="form-control form-control-lg rounded-pill mx-auto search" type="search" :placeholder="page === 'actori' ? 'Caută un actor...' : 'Caută un film...'"
+           :aria-label="page === 'actori' ? 'Caută un actor' : 'Caută un film'"
+           x-model.debounce.400ms="query">
+  </div>
 
   <main class="container py-3 py-md-4 flex-grow-1">
     <!-- Filtrele nu se aplică la căutare: TMDB nu le permite. -->

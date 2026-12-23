@@ -17,7 +17,7 @@
 }
 
 .accent { color: var(--bs-warning); }
-.navbar { --bs-navbar-active-color: var(--bs-warning); }
+.navbar { --bs-navbar-active-color: var(--bs-body-bg); }
 
 /* Bootstrap are galbenul butonului scris direct, nu ca variabilă. */
 .btn-warning {
@@ -33,10 +33,42 @@
 }
 .btn-warning:hover { filter: brightness(1.1); }
 
-.nav-link, .form-control, .form-control:focus, .form-select { background-color: var(--bs-tertiary-bg); }
-.tabs .nav-link { border-radius: 50rem; }
-.tabs { --bs-navbar-nav-link-padding-x: 1rem; }
-.nav-link { transition: color .15s, background-color .15s, box-shadow .2s; }
+.form-control, .form-control:focus, .form-select { background-color: var(--bs-tertiary-bg); }
+
+/* Meniul: trei butoane egale și o singură „pastilă” galbenă, care alunecă sub butonul activ. */
+.tabs {
+  --pad-x: .25rem;
+  --bs-navbar-nav-link-padding-x: 1rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: .25rem var(--pad-x);
+  background: var(--bs-tertiary-bg);
+  border-radius: 50rem;
+}
+.tabs::before {
+  content: "";
+  position: absolute;
+  inset-block: .25rem;
+  left: var(--pad-x);
+  width: calc((100% - 2 * var(--pad-x)) / 3);
+  border-radius: 50rem;
+  background: var(--bs-warning);
+  transform: translateX(calc(var(--tab) * 100%));
+  opacity: calc(var(--tab) + 1); /* -1: nicio pagină din meniu, deci invizibilă */
+  transition: transform .3s, opacity .3s;
+}
+.tabs:not([style])::before { display: none; } /* până pornește Alpine, ca să nu alunece la încărcare */
+.tabs .nav-link {
+  position: relative; /* textul stă peste pastilă */
+  border-radius: 50rem;
+  text-align: center;
+  transition: color .3s, box-shadow .2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tabs::before, .tabs .nav-link { transition: none; }
+}
+
 .card { transition: border-color .2s, box-shadow .2s; }
 
 /* Strălucire: la trecerea cu mouse-ul și cât timp ții apăsat. */
@@ -52,7 +84,7 @@
   box-shadow: 0 0 0 .25rem rgba(var(--bs-warning-rgb), .35);
 }
 
-.search { max-width: 20rem; }
+.search { max-width: 40rem; }
 .poster { aspect-ratio: 2 / 3; object-fit: cover; }
 .biography { white-space: pre-line; }
 .tmdb-logo { width: 6rem; }
@@ -76,15 +108,14 @@
 @media (max-width: 767.98px) {
   body { padding-bottom: 4rem; } /* loc pentru bara de jos */
   .tabs {
+    --pad-x: .5rem;
     position: fixed;
     inset: auto 0 0;
     z-index: 1030;
-    padding: .25rem .5rem;
-    background: var(--bs-body-bg);
+    border-radius: 0;
     border-top: 1px solid var(--bs-warning);
   }
-  .tabs .nav-link { flex: 1; padding-block: .75rem; text-align: center; }
-  .search { max-width: none; }
+  .tabs .nav-link { padding-block: .75rem; }
   .form-select { font-size: .875rem; padding-right: 1.75rem; }
   .detail-image { display: block; max-width: 50%; max-height: 60vh; margin: 0 auto; }
 }
@@ -92,9 +123,4 @@
 /* Telefoane foarte înguste: filtrele stau unul sub altul */
 @media (max-width: 359.98px) {
   .filters > div { width: 100%; }
-}
-
-/* Telefon ținut orizontal: căutarea stă lângă siglă */
-@media (max-width: 767.98px) and (orientation: landscape) {
-  .search { flex: 1; width: auto; }
 }

@@ -82,3 +82,7 @@ Screenshot: home page with the mouse over a card, mouse over a menu link, phone 
 ## Themed dropdown lists (2026-12-23)
 Done: the open genre and sort lists now use the theme colors instead of the system blue (CSS `appearance: base-select`; Firefox and Safari keep the system list).
 Screenshot: home page with the genre list open.
+
+## Redesigned header (2026-12-23)
+Done: logo left, menu right, search in its own centered strip (only on Filme and Actori). One gold pill slides to the pressed menu button (CSS only; a film page keeps Filme active, an actor page Actori).
+Screenshot: home page (header and search), actors page on a phone (bottom bar), index.html header, the .tabs rules in css/style.css.

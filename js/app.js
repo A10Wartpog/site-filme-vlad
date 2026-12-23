@@ -50,14 +50,19 @@ function app() {
 
     async init() {
       window.addEventListener('hashchange', () => this.route());
-      // Pe pagina actorilor căutăm actori; de oriunde altundeva căutăm filme.
-      this.$watch('query', () => (['home', 'actori'].includes(this.page) ? this.load() : (location.hash = '#/')));
+      // Căutarea există doar pe paginile cu filme și cu actori.
+      this.$watch('query', () => ['home', 'actori'].includes(this.page) && this.load());
       this.route();
       try {
         this.genres = (await tmdb('/genre/movie/list')).genres;
       } catch {
         // Eroarea este afișată deja de load().
       }
+    },
+
+    // Butonul galben din meniu: 0 Filme, 1 Actori, 2 Despre, -1 niciunul.
+    get tab() {
+      return { home: 0, film: 0, actori: 1, actor: 1, despre: 2 }[this.page] ?? -1;
     },
 
     // Adrese: #/ , #/actori , #/despre , #/film/ID , #/actor/ID
