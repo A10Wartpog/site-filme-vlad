@@ -98,3 +98,7 @@ Screenshot: the About page (index.html#/despre) on desktop and phone.
 ## Two projectors (2026-12-23)
 Done: the single centre beam became two beams from the top corners, pointing inward and crossing as they swing.
 Screenshot: the 404 page or home page with both beams, js/background.js.
+
+## To do next (noted 2026-12-23)
+- Add a smooth scroll plugin that works standalone (no build step).
+- Redesign the logo.
