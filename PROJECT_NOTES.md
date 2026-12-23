@@ -102,3 +102,7 @@ Screenshot: the 404 page or home page with both beams, js/background.js.
 ## To do next (noted 2026-12-23)
 - Add a smooth scroll plugin that works standalone (no build step).
 - Redesign the logo.
+
+## Smooth scrolling (2026-12-23)
+Done: mouse-wheel scrolling glides (Lenis 1.3.32 from CDN). Dropdown lists scroll on their own; turned off for reduced motion.
+Screenshot: the Lenis script tag in index.html and the lines in js/app.js.

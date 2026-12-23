@@ -3,6 +3,9 @@ const API_URL = 'https://api.themoviedb.org/3';
 const dateFormat = new Intl.DateTimeFormat('ro-RO', { dateStyle: 'long', timeZone: 'UTC' });
 const ratingFormat = new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 1 });
 
+// Derulare lină cu rotița (biblioteca Lenis). Dacă nu se încarcă, rămâne derularea obișnuită.
+const lenis = window.Lenis && new Lenis({ autoRaf: true });
+
 async function tmdb(path, params = {}) {
   const url = new URL(API_URL + path);
   url.search = new URLSearchParams({ api_key: TMDB_API_KEY, language: 'ro-RO', ...params });
@@ -70,6 +73,7 @@ function app() {
       const path = location.hash.replace(/^#\/?/, '');
       const [, type, id] = path.match(/^(film|actor)\/(\d+)$/) || [];
       this.page = type || (path === '' ? 'home' : ['actori', 'despre'].includes(path) ? path : '404');
+      lenis?.reset(); // oprește alunecarea rămasă de pe pagina veche
       window.scrollTo(0, 0);
       this.load(id);
     },
