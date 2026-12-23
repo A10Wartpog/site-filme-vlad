@@ -18,5 +18,15 @@
   .tabs .nav-link.active { color: #ffc107; }
   .search { max-width: none; }
   .form-select { font-size: .875rem; padding-right: 1.75rem; }
-  .detail-image { display: block; max-width: 50%; margin: 0 auto; }
+  .detail-image { display: block; max-width: 50%; max-height: 60vh; margin: 0 auto; }
+}
+
+/* Telefoane foarte înguste: filtrele stau unul sub altul */
+@media (max-width: 359.98px) {
+  .filters > div { width: 100%; }
+}
+
+/* Telefon ținut orizontal: căutarea stă lângă siglă */
+@media (max-width: 767.98px) and (orientation: landscape) {
+  .search { flex: 1; width: auto; }
 }

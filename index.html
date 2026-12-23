@@ -27,7 +27,7 @@
 
   <main class="container py-3 py-md-4 flex-grow-1">
     <!-- Filtrele nu se aplică la căutare: TMDB nu le permite. -->
-    <div class="row g-2 mb-4" x-show="page === 'home' && !query.trim()">
+    <div class="row g-2 mb-4 filters" x-show="page === 'home' && !query.trim()">
       <div class="col-5 col-sm-auto">
         <select class="form-select" aria-label="Gen" x-model="genre" @change="load()">
           <option value="">Toate genurile</option>
