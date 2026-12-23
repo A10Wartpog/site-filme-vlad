@@ -40,3 +40,11 @@ Screenshot: the running `index.html` (Actori, Despre, a wrong address such as `i
 - Tested with a biography, a movie description and a blocked translation service.
 
 Screenshot: an actor page with a translated biography (for example `index.html#/actor/287`), and `js/app.js` (`translate` and `fillRomanian`).
+
+## Translation: API and limits
+- Free translation API used: MyMemory (https://api.mymemory.translated.net), no key or sign-up.
+- Missing biographies and movie descriptions are translated from English and labelled "Text tradus automat din engleză."
+- The daily limit is tight: the free allowance is roughly 5,000 characters a day, and one long biography (Brad Pitt) is about 2,600 characters in Romanian.
+- Translations are saved in the browser, so opening the same page again costs nothing. Take screenshots before testing many actors.
+
+Screenshot: `index.html#/actor/287` and the `translate` and `fillRomanian` functions in `js/app.js`.
