@@ -78,3 +78,7 @@ Screenshot: css/style.css (theme variables), home page, a film page, and the pho
 ## Glow on buttons and cards (2026-12-23)
 Done: menu links (pills), filter dropdowns and search box have a dark gray background and glow gold on hover; gold buttons glow too; film and actor cards light up from the bottom. On phones the glow shows while pressed.
 Screenshot: home page with the mouse over a card, mouse over a menu link, phone view with the bottom bar, css/style.css.
+
+## Themed dropdown lists (2026-12-23)
+Done: the open genre and sort lists now use the theme colors instead of the system blue (CSS `appearance: base-select`; Firefox and Safari keep the system list).
+Screenshot: home page with the genre list open.

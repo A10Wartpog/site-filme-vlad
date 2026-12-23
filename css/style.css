@@ -57,6 +57,21 @@
 .biography { white-space: pre-line; }
 .tmdb-logo { width: 6rem; }
 
+/* Lista deschisă a filtrelor, în culorile temei. Unde base-select nu există (Firefox, Safari), rămâne lista sistemului. */
+@supports (appearance: base-select) {
+  .form-select, .form-select::picker(select) { appearance: base-select; }
+  .form-select::picker-icon, .form-select option::checkmark { display: none; } /* săgeata o desenează deja Bootstrap */
+  .form-select::picker(select) {
+    background: var(--bs-tertiary-bg);
+    color: var(--bs-body-color);
+    border: 1px solid var(--bs-warning);
+    border-radius: var(--bs-border-radius);
+  }
+  .form-select option { padding: .375rem .75rem; }
+  .form-select option:checked { background: transparent; color: var(--bs-warning); }
+  .form-select option:hover, .form-select option:focus-visible { background: var(--bs-warning); color: var(--bs-body-bg); }
+}
+
 /* Telefon (sub punctul „md” din Bootstrap) */
 @media (max-width: 767.98px) {
   body { padding-bottom: 4rem; } /* loc pentru bara de jos */
