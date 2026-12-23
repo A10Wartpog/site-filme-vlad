@@ -74,3 +74,7 @@ Screenshot: js/app.js (load(), the 'actori' branch), plus the actors page with a
 ## Jet black and gold theme (2026-12-23)
 Done: high-contrast theme on every page (black backgrounds, white text, gold #F5C518 accents), set once as Bootstrap variables. Gold lines, headings, genre badges, buttons, links, focus outlines and card border on hover.
 Screenshot: css/style.css (theme variables), home page, a film page, and the phone view with the bottom tab bar.
+
+## Glow on buttons and cards (2026-12-23)
+Done: menu links (pills), filter dropdowns and search box have a dark gray background and glow gold on hover; gold buttons glow too; film and actor cards light up from the bottom. On phones the glow shows while pressed.
+Screenshot: home page with the mouse over a card, mouse over a menu link, phone view with the bottom bar, css/style.css.

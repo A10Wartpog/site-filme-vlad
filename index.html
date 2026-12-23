@@ -10,12 +10,13 @@
   <script defer src="js/app.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
-<body class="d-flex flex-column min-vh-100" x-data="app()">
+<!-- ontouchstart gol: fără el, Safari pe iPhone poate ignora :active (strălucirea la apăsare). -->
+<body class="d-flex flex-column min-vh-100" x-data="app()" ontouchstart="">
   <header class="navbar navbar-expand-md border-bottom border-warning">
     <div class="container gap-2">
       <a class="navbar-brand accent fw-bold fs-3" href="#/" @click="query = ''">🍿 PopcornIt!</a>
       <!-- Pe telefon, meniul devine o bară fixă în partea de jos. -->
-      <nav class="navbar-nav tabs flex-row gap-md-3 me-md-auto">
+      <nav class="navbar-nav tabs flex-row gap-2 me-md-auto">
         <a class="nav-link" href="#/" :class="{ active: page === 'home' }" @click="query = ''">Filme</a>
         <a class="nav-link" href="#/actori" :class="{ active: page === 'actori' }" @click="query = ''">Actori</a>
         <a class="nav-link" href="#/despre" :class="{ active: page === 'despre' }">Despre</a>
