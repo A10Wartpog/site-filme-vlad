@@ -25,3 +25,10 @@ Screenshot: `index.html` (page structure), `js/app.js` (data loading and navigat
 - Reviewed with ponytail; fixed a cast list problem with actors listed twice.
 
 Screenshot: the running `index.html` (home page, search results, a movie page, an actor page), and `js/app.js`.
+
+## Basic pages and menu
+- Added a header menu (Filme, Actori, Despre) that collapses into a button on phones.
+- Added a popular actors page, an About page and a "page not found" page (also shown for movies or actors that don't exist).
+- Tested in headless Chrome with real data, including a phone-sized screen.
+
+Screenshot: the running `index.html` (Actori, Despre, a wrong address such as `index.html#/nimic`, the menu on a narrow window), and the code in `index.html` and `js/app.js`.

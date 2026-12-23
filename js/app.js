@@ -15,6 +15,8 @@ function app() {
   return {
     page: 'home',
     movies: [],
+    actors: [],
+    menuOpen: false,
     movie: null,
     person: null,
     genres: [],
@@ -37,10 +39,11 @@ function app() {
       }
     },
 
-    // Adrese: #/ , #/film/ID , #/actor/ID
+    // Adrese: #/ , #/actori , #/despre , #/film/ID , #/actor/ID
     route() {
-      const [, type, id] = location.hash.split('/');
-      this.page = (type === 'film' || type === 'actor') && /^\d+$/.test(id) ? type : 'home';
+      const path = location.hash.replace(/^#\/?/, '');
+      const [, type, id] = path.match(/^(film|actor)\/(\d+)$/) || [];
+      this.page = type || (path === '' ? 'home' : ['actori', 'despre'].includes(path) ? path : '404');
       window.scrollTo(0, 0);
       this.load(id);
     },
@@ -51,9 +54,11 @@ function app() {
       this.loading = true;
       this.error = '';
       this.movies = [];
+      this.actors = [];
       this.movie = null;
       this.person = null;
-      document.title = 'PopcornIt!';
+      const titles = { actori: 'Actori - ', despre: 'Despre - ', 404: 'Pagină negăsită - ' };
+      document.title = `${titles[this.page] || ''}PopcornIt!`;
       try {
         if (this.page === 'film') {
           const movie = await tmdb(`/movie/${id}`, { append_to_response: 'credits' });
@@ -68,16 +73,26 @@ function app() {
           const unique = new Map(person.movie_credits.cast.filter(m => !m.adult).map(m => [m.id, m]));
           this.movies = [...unique.values()].sort((a, b) => b.popularity - a.popularity);
           document.title = `${person.name} - PopcornIt!`;
-        } else {
+        } else if (this.page === 'actori') {
+          const data = await tmdb('/person/popular');
+          if (request !== this.request) return;
+          // TMDB include aici și regizori sau alte persoane.
+          this.actors = data.results.filter(p => !p.adult && p.known_for_department === 'Acting');
+        } else if (this.page === 'home') {
           const data = this.query.trim()
             ? await tmdb('/search/movie', { query: this.query.trim() })
             : await tmdb('/discover/movie', this.discoverParams());
           if (request !== this.request) return;
           this.movies = data.results;
         }
-      } catch {
+      } catch (e) {
         if (request !== this.request) return;
-        this.error = 'Nu am putut încărca datele. Verifică conexiunea la internet și cheia API.';
+        // Film sau actor inexistent.
+        if (e.message === '404') {
+          this.page = '404';
+          document.title = 'Pagină negăsită - PopcornIt!';
+        }
+        else this.error = 'Nu am putut încărca datele. Verifică conexiunea la internet și cheia API.';
       }
       this.loading = false;
     },
