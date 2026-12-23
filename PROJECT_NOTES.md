@@ -70,3 +70,7 @@ Screenshot: css/style.css (the @media block), index.html (header), plus phone vi
 ## Actor search (2026-12-23)
 On the actors page the search box now searches actors (TMDB /search/person, first 20 results); everywhere else it searches movies. Switching tabs empties the box.
 Screenshot: js/app.js (load(), the 'actori' branch), plus the actors page with a name typed in.
+
+## Jet black and gold theme (2026-12-23)
+Done: high-contrast theme on every page (black backgrounds, white text, gold #F5C518 accents), set once as Bootstrap variables. Gold lines, headings, genre badges, buttons, links, focus outlines and card border on hover.
+Screenshot: css/style.css (theme variables), home page, a film page, and the phone view with the bottom tab bar.
