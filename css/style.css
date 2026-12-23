@@ -84,6 +84,8 @@
   box-shadow: 0 0 0 .25rem rgba(var(--bs-warning-rgb), .35);
 }
 
+/* Fundalul desenat de js/background.js stă în spatele a tot și nu prinde clicuri. */
+#background { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .search { max-width: 40rem; }
 .poster { aspect-ratio: 2 / 3; object-fit: cover; }
 .biography { white-space: pre-line; }
