@@ -111,7 +111,8 @@
             </template>
           </p>
           <h2 class="h4">Descriere</h2>
-          <p x-text="movie.overview || 'Descriere indisponibilă în română.'"></p>
+          <p x-text="movie.overview || (translating ? 'Se traduce...' : 'Descriere indisponibilă în română.')"></p>
+          <p class="small text-secondary" x-show="translated">Text tradus automat din engleză.</p>
           <h2 class="h4" x-show="movie.credits.cast.length">Distribuție</h2>
           <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3">
             <template x-for="actor in movie.credits.cast.slice(0, 12)" :key="actor.credit_id">
@@ -139,7 +140,8 @@
           <h1 x-text="person.name"></h1>
           <p><strong>Data nașterii:</strong> <span x-text="date(person.birthday)"></span></p>
           <h2 class="h4">Biografie</h2>
-          <p class="biography" x-text="person.biography || 'Biografie indisponibilă în română.'"></p>
+          <p class="biography" x-text="person.biography || (translating ? 'Se traduce...' : 'Biografie indisponibilă în română.')"></p>
+          <p class="small text-secondary" x-show="translated">Text tradus automat din engleză.</p>
           <h2 class="h4">Filme</h2>
         </div>
       </article>

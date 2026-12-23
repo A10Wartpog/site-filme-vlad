@@ -11,6 +11,23 @@ async function tmdb(path, params = {}) {
   return response.json();
 }
 
+// MyMemory primește cel mult 500 de caractere odată: tăiem la final de propoziție, altfel între cuvinte.
+const CHUNK = /\S[\s\S]{0,499}(?:(?<=[.!?])(?=\s)|$)|\S[\s\S]{0,499}(?=\s)|\S+/g;
+
+async function translateChunk(text) {
+  const url = 'https://api.mymemory.translated.net/get?' + new URLSearchParams({ q: text, langpair: 'en|ro' });
+  const data = await (await fetch(url)).json();
+  // La limita zilnică, în locul traducerii vine un avertisment în engleză.
+  if (Number(data.responseStatus) !== 200 || data.quotaFinished) throw new Error('translate');
+  // Unele răspunsuri conțin entități HTML, de exemplu &#39;.
+  return new DOMParser().parseFromString(data.responseData.translatedText, 'text/html').documentElement.textContent;
+}
+
+async function translate(text) {
+  const paragraphs = text.split(/\n+/).map(async p => (await Promise.all((p.match(CHUNK) || []).map(translateChunk))).join(' '));
+  return (await Promise.all(paragraphs)).join('\n\n');
+}
+
 function app() {
   return {
     page: 'home',
@@ -24,6 +41,8 @@ function app() {
     genre: '',
     sort: 'popularity.desc',
     loading: false,
+    translating: false,
+    translated: false,
     error: '',
     request: 0,
 
@@ -52,6 +71,8 @@ function app() {
       // Ignorăm răspunsurile cererilor mai vechi.
       const request = ++this.request;
       this.loading = true;
+      this.translating = false;
+      this.translated = false;
       this.error = '';
       this.movies = [];
       this.actors = [];
@@ -64,11 +85,13 @@ function app() {
           const movie = await tmdb(`/movie/${id}`, { append_to_response: 'credits' });
           if (request !== this.request) return;
           this.movie = movie;
+          this.fillRomanian(this.movie, 'overview', `/movie/${id}`);
           document.title = `${movie.title} - PopcornIt!`;
         } else if (this.page === 'actor') {
           const person = await tmdb(`/person/${id}`, { append_to_response: 'movie_credits' });
           if (request !== this.request) return;
           this.person = person;
+          this.fillRomanian(this.person, 'biography', `/person/${id}`);
           // Un actor poate avea mai multe roluri în același film.
           const unique = new Map(person.movie_credits.cast.filter(m => !m.adult).map(m => [m.id, m]));
           this.movies = [...unique.values()].sort((a, b) => b.popularity - a.popularity);
@@ -95,6 +118,31 @@ function app() {
         else this.error = 'Nu am putut încărca datele. Verifică conexiunea la internet și cheia API.';
       }
       this.loading = false;
+    },
+
+    // Dacă TMDB nu are textul în română, îl traducem din engleză.
+    async fillRomanian(item, field, path) {
+      if (item[field]) return;
+      const request = this.request;
+      this.translating = true;
+      try {
+        // Păstrăm traducerea în browser, ca să nu consumăm de două ori limita zilnică.
+        let text = localStorage.getItem('tr:' + path);
+        if (!text) {
+          const english = (await tmdb(path, { language: 'en-US' }))[field];
+          if (english) {
+            text = await translate(english);
+            localStorage.setItem('tr:' + path, text);
+          }
+        }
+        if (text && request === this.request) {
+          item[field] = text;
+          this.translated = true;
+        }
+      } catch {
+        // Rămâne mesajul că textul nu este disponibil.
+      }
+      if (request === this.request) this.translating = false;
     },
 
     discoverParams() {

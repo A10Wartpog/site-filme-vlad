@@ -32,3 +32,11 @@ Screenshot: the running `index.html` (home page, search results, a movie page, a
 - Tested in headless Chrome with real data, including a phone-sized screen.
 
 Screenshot: the running `index.html` (Actori, Despre, a wrong address such as `index.html#/nimic`, the menu on a narrow window), and the code in `index.html` and `js/app.js`.
+
+## Automatic translation
+- When TMDB has no Romanian description or biography, the English text is translated with the free MyMemory API and marked as automatically translated.
+- Long texts are sent in pieces of at most 500 characters; translations are saved in the browser to spare the daily limit.
+- If translation fails, the page says the text is not available in Romanian.
+- Tested with a biography, a movie description and a blocked translation service.
+
+Screenshot: an actor page with a translated biography (for example `index.html#/actor/287`), and `js/app.js` (`translate` and `fillRomanian`).
