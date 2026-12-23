@@ -1,8 +1,8 @@
-// Fundalul: un fascicul de proiector care se plimbă încet și praf auriu care strălucește în lumină.
+// Fundalul: două fascicule de proiector care se plimbă încet și praf auriu care strălucește în lumină.
 // Totul stă într-un bloc { }, ca numele de aici să nu se încurce cu cele din app.js.
 {
   const STRENGTH = 0.15;       // cât de puternică este lumina (0–1)
-  const SWING_SECONDS = 40;    // cât durează o plimbare dus-întors
+  const SWING_SECONDS = [40, 52]; // plimbarea dus-întors: stânga, dreapta (ritmuri diferite, să nu fie în oglindă)
   const HALF_WIDTH = 0.28;     // jumătate din deschiderea fasciculului, în radiani
   const PIXELS_PER_SPECK = 9000; // un fir de praf la atâția pixeli de ecran
 
@@ -39,19 +39,25 @@
     cancelAnimationFrame(next);
     const seconds = still.matches ? 0 : time / 1000;
     const { width, height } = canvas;
-    // Lumina pornește de deasupra ecranului, din mijloc.
-    const top = { x: width / 2, y: -height * 0.15 };
-    const tilt = Math.sin(seconds * 2 * Math.PI / SWING_SECONDS) * Math.atan(width / 2 / height);
+    // Câte un proiector deasupra fiecărui colț de sus, îndreptat spre mijloc, așa că fasciculele se încrucișează.
+    const top = -height * 0.15;
+    const aim = Math.atan(width / 2 / (height * 0.75));
+    const beams = SWING_SECONDS.map((period, i) => ({
+      x: i * width,
+      tilt: (i ? -1 : 1) * aim * (1 + 0.45 * Math.sin(seconds * 2 * Math.PI / period)), // unghiul față de verticală
+    }));
     const fade = y => 1 - 0.8 * y / height; // mai slabă spre partea de jos
 
     ctx.clearRect(0, 0, width, height);
-    // Un gradient „în evantai” dă margini moi. Unghiul 0 este spre dreapta, deci π/2 este în jos.
-    const beam = ctx.createConicGradient(Math.PI / 2 - tilt - HALF_WIDTH, top.x, top.y);
-    beam.addColorStop(0, color(0));
-    beam.addColorStop(HALF_WIDTH / (2 * Math.PI), color(STRENGTH));
-    beam.addColorStop(HALF_WIDTH / Math.PI, color(0));
-    ctx.fillStyle = beam;
-    ctx.fillRect(0, 0, width, height);
+    for (const { x, tilt } of beams) {
+      // Un gradient „în evantai” dă margini moi. Unghiul 0 este spre dreapta, deci π/2 este în jos.
+      const beam = ctx.createConicGradient(Math.PI / 2 - tilt - HALF_WIDTH, x, top);
+      beam.addColorStop(0, color(0));
+      beam.addColorStop(HALF_WIDTH / (2 * Math.PI), color(STRENGTH));
+      beam.addColorStop(HALF_WIDTH / Math.PI, color(0));
+      ctx.fillStyle = beam;
+      ctx.fillRect(0, 0, width, height);
+    }
     // Păstrăm din fascicul tot mai puțin cu cât coborâm.
     const down = ctx.createLinearGradient(0, 0, 0, height);
     down.addColorStop(0, '#000');
@@ -65,8 +71,10 @@
       // „% 1 + 1) % 1” aduce firul înapoi pe partea cealaltă când iese din ecran.
       const x = ((speck.x + speck.dx * seconds) % 1 + 1) % 1 * width;
       const y = ((speck.y + speck.dy * seconds) % 1 + 1) % 1 * height;
-      const angle = Math.atan2(x - top.x, y - top.y);
-      const light = Math.max(0, 1 - Math.abs(angle - tilt) / HALF_WIDTH) * fade(y);
+      // Firul primește lumina ambelor fascicule.
+      const lit = beams.reduce((sum, beam) =>
+        sum + Math.max(0, 1 - Math.abs(Math.atan2(x - beam.x, y - top) - beam.tilt) / HALF_WIDTH), 0);
+      const light = Math.min(1, lit) * fade(y);
       circle(x, y, speck.size, 0.12 + 0.85 * light);
       if (light) circle(x, y, speck.size * 4, 0.12 * light); // halou
     }

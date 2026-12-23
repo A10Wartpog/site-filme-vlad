@@ -94,3 +94,7 @@ Screenshot: home page (header area with the beam), js/background.js.
 ## Fuller About page (2026-12-23)
 Done: project story, features and how it is built, in panels over a drawn cinema hall (glowing screen, rows of seats; CSS and inline SVG).
 Screenshot: the About page (index.html#/despre) on desktop and phone.
+
+## Two projectors (2026-12-23)
+Done: the single centre beam became two beams from the top corners, pointing inward and crossing as they swing.
+Screenshot: the 404 page or home page with both beams, js/background.js.
