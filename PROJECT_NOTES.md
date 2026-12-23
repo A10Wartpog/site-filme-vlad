@@ -66,3 +66,7 @@ Screenshot: `vercel.json`, and the environment variables page in Vercel (with th
 ## Phone layout (2026-12-23)
 Below 768px: search always visible in the header, menu moved to a fixed bottom tab bar (replaces the hamburger), smaller poster and actor photo on detail pages, filters side by side, cast in 3 columns, tighter spacing.
 Screenshot: css/style.css (the @media block), index.html (header), plus phone views of the home page and a movie page.
+
+## Actor search (2026-12-23)
+On the actors page the search box now searches actors (TMDB /search/person, first 20 results); everywhere else it searches movies. Switching tabs empties the box.
+Screenshot: js/app.js (load(), the 'actori' branch), plus the actors page with a name typed in.

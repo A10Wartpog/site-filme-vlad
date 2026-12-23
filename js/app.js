@@ -50,8 +50,8 @@ function app() {
 
     async init() {
       window.addEventListener('hashchange', () => this.route());
-      // Căutarea readuce vizitatorul pe pagina principală.
-      this.$watch('query', () => (this.page === 'home' ? this.load() : (location.hash = '#/')));
+      // Pe pagina actorilor căutăm actori; de oriunde altundeva căutăm filme.
+      this.$watch('query', () => (['home', 'actori'].includes(this.page) ? this.load() : (location.hash = '#/')));
       this.route();
       try {
         this.genres = (await tmdb('/genre/movie/list')).genres;
@@ -102,7 +102,8 @@ function app() {
           this.movies = [...unique.values()].sort((a, b) => b.popularity - a.popularity);
           document.title = `${person.name} - PopcornIt!`;
         } else if (this.page === 'actori') {
-          const data = await tmdb('/person/popular');
+          const query = this.query.trim();
+          const data = await (query ? tmdb('/search/person', { query }) : tmdb('/person/popular'));
           if (request !== this.request) return;
           // TMDB include aici și regizori sau alte persoane.
           this.actors = data.results.filter(p => !p.adult && p.known_for_department === 'Acting');

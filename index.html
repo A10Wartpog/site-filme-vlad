@@ -17,10 +17,11 @@
       <!-- Pe telefon, meniul devine o bară fixă în partea de jos. -->
       <nav class="navbar-nav tabs flex-row gap-md-3 me-md-auto">
         <a class="nav-link" href="#/" :class="{ active: page === 'home' }" @click="query = ''">Filme</a>
-        <a class="nav-link" href="#/actori" :class="{ active: page === 'actori' }">Actori</a>
+        <a class="nav-link" href="#/actori" :class="{ active: page === 'actori' }" @click="query = ''">Actori</a>
         <a class="nav-link" href="#/despre" :class="{ active: page === 'despre' }">Despre</a>
       </nav>
-      <input class="form-control search" type="search" placeholder="Caută un film..." aria-label="Caută un film"
+      <input class="form-control search" type="search" :placeholder="page === 'actori' ? 'Caută un actor...' : 'Caută un film...'"
+             :aria-label="page === 'actori' ? 'Caută un actor' : 'Caută un film'"
              x-model.debounce.400ms="query">
     </div>
   </header>
@@ -51,7 +52,8 @@
 
     <!-- Pagina cu actori populari -->
     <div x-show="page === 'actori'">
-      <h1 class="mb-4">Actori populari</h1>
+      <h1 class="mb-4" x-text="query.trim() ? 'Actori găsiți' : 'Actori populari'"></h1>
+      <p x-show="page === 'actori' && !loading && !error && !actors.length">Nu am găsit niciun actor.</p>
       <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-2 g-md-3">
         <template x-for="actor in actors" :key="actor.id">
           <div class="col">
