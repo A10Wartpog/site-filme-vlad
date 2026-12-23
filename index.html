@@ -14,26 +14,21 @@
   <header class="navbar navbar-expand-md border-bottom">
     <div class="container gap-2">
       <a class="navbar-brand accent fw-bold fs-3" href="#/" @click="query = ''">🍿 PopcornIt!</a>
-      <button class="navbar-toggler" type="button" aria-label="Meniu" aria-controls="menu" :aria-expanded="menuOpen"
-              @click="menuOpen = !menuOpen">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse gap-3" id="menu" :class="{ show: menuOpen }">
-        <nav class="navbar-nav me-auto" @click="menuOpen = false">
-          <a class="nav-link" href="#/" :class="{ active: page === 'home' }" @click="query = ''">Filme</a>
-          <a class="nav-link" href="#/actori" :class="{ active: page === 'actori' }">Actori</a>
-          <a class="nav-link" href="#/despre" :class="{ active: page === 'despre' }">Despre</a>
-        </nav>
-        <input class="form-control search" type="search" placeholder="Caută un film..." aria-label="Caută un film"
-               x-model.debounce.400ms="query">
-      </div>
+      <!-- Pe telefon, meniul devine o bară fixă în partea de jos. -->
+      <nav class="navbar-nav tabs flex-row gap-md-3 me-md-auto">
+        <a class="nav-link" href="#/" :class="{ active: page === 'home' }" @click="query = ''">Filme</a>
+        <a class="nav-link" href="#/actori" :class="{ active: page === 'actori' }">Actori</a>
+        <a class="nav-link" href="#/despre" :class="{ active: page === 'despre' }">Despre</a>
+      </nav>
+      <input class="form-control search" type="search" placeholder="Caută un film..." aria-label="Caută un film"
+             x-model.debounce.400ms="query">
     </div>
   </header>
 
-  <main class="container py-4 flex-grow-1">
+  <main class="container py-3 py-md-4 flex-grow-1">
     <!-- Filtrele nu se aplică la căutare: TMDB nu le permite. -->
     <div class="row g-2 mb-4" x-show="page === 'home' && !query.trim()">
-      <div class="col-sm-auto">
+      <div class="col-5 col-sm-auto">
         <select class="form-select" aria-label="Gen" x-model="genre" @change="load()">
           <option value="">Toate genurile</option>
           <template x-for="g in genres" :key="g.id">
@@ -41,7 +36,7 @@
           </template>
         </select>
       </div>
-      <div class="col-sm-auto">
+      <div class="col-7 col-sm-auto">
         <select class="form-select" aria-label="Sortare" x-model="sort" @change="load()">
           <option value="popularity.desc">Cele mai populare</option>
           <option value="vote_average.desc">Cele mai bine notate</option>
@@ -57,7 +52,7 @@
     <!-- Pagina cu actori populari -->
     <div x-show="page === 'actori'">
       <h1 class="mb-4">Actori populari</h1>
-      <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-3">
+      <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-2 g-md-3">
         <template x-for="actor in actors" :key="actor.id">
           <div class="col">
             <a class="card h-100 text-decoration-none" :href="'#/actor/' + actor.id">
@@ -97,7 +92,7 @@
       <article class="row g-4">
         <div class="col-md-4">
           <template x-if="movie.poster_path">
-            <img class="img-fluid rounded" :src="image(movie.poster_path, 500)" :alt="'Afișul filmului ' + movie.title">
+            <img class="img-fluid rounded detail-image" :src="image(movie.poster_path, 500)" :alt="'Afișul filmului ' + movie.title">
           </template>
         </div>
         <div class="col-md-8">
@@ -114,7 +109,7 @@
           <p x-text="movie.overview || (translating ? 'Se traduce...' : 'Descriere indisponibilă în română.')"></p>
           <p class="small text-secondary" x-show="translated">Text tradus automat din engleză.</p>
           <h2 class="h4" x-show="movie.credits.cast.length">Distribuție</h2>
-          <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3">
+          <div class="row row-cols-3 row-cols-lg-4 g-2 g-md-3">
             <template x-for="actor in movie.credits.cast.slice(0, 12)" :key="actor.credit_id">
               <a class="col text-center text-decoration-none" :href="'#/actor/' + actor.id">
                 <template x-if="actor.profile_path">
@@ -133,7 +128,7 @@
       <article class="row g-4 mb-4">
         <div class="col-md-3">
           <template x-if="person.profile_path">
-            <img class="img-fluid rounded" :src="image(person.profile_path, 342)" :alt="'Fotografia lui ' + person.name">
+            <img class="img-fluid rounded detail-image" :src="image(person.profile_path, 342)" :alt="'Fotografia lui ' + person.name">
           </template>
         </div>
         <div class="col-md-9">
@@ -148,7 +143,7 @@
     </template>
 
     <!-- Lista de filme: pagina principală și filmografia actorului -->
-    <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-3">
+    <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-2 g-md-3">
       <template x-for="film in movies" :key="film.id">
         <div class="col">
           <a class="card h-100 text-decoration-none" :href="'#/film/' + film.id">

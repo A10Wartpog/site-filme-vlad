@@ -62,3 +62,7 @@ Screenshot: a movie page showing "Regia" (for example `index.html#/film/603`), t
 - Translation now also works when no email is set.
 
 Screenshot: `vercel.json`, and the environment variables page in Vercel (with the values hidden).
+
+## Phone layout (2026-12-23)
+Below 768px: search always visible in the header, menu moved to a fixed bottom tab bar (replaces the hamburger), smaller poster and actor photo on detail pages, filters side by side, cast in 3 columns, tighter spacing.
+Screenshot: css/style.css (the @media block), index.html (header), plus phone views of the home page and a movie page.

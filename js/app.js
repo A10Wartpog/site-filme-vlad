@@ -36,7 +36,6 @@ function app() {
     lastPage: 1,
     totalPages: 1,
     loadingMore: false,
-    menuOpen: false,
     movie: null,
     person: null,
     genres: [],
