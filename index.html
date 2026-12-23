@@ -80,10 +80,83 @@
     </div>
 
     <!-- Pagina Despre -->
-    <article x-show="page === 'despre'">
-      <h1>Despre PopcornIt!</h1>
-      <p>PopcornIt! este un proiect școlar: o bază de date cu filme, inspirată de IMDb.</p>
-      <p>Poți căuta filme, le poți filtra după gen, le poți sorta și poți vedea detalii despre filme și actori.</p>
+    <article class="about mx-auto" x-show="page === 'despre'">
+      <!-- Sala de cinema din fundal: ecranul sus și rândurile de scaune jos. -->
+      <div aria-hidden="true">
+        <div class="hall-screen"></div>
+        <svg class="hall-seats">
+          <defs>
+            <pattern id="seat" width="60" height="60" patternUnits="userSpaceOnUse">
+              <path d="M6 60V18Q6 4 20 4H40Q54 4 54 18V60"/>
+            </pattern>
+          </defs>
+          <!-- Trei rânduri; cel din mijloc e decalat cu o jumătate de scaun. -->
+          <rect width="100%" height="60" fill="url(#seat)"/>
+          <rect x="-60" width="200%" height="60" fill="url(#seat)" transform="translate(30 30)"/>
+          <rect width="100%" height="60" fill="url(#seat)" transform="translate(0 60)"/>
+        </svg>
+      </div>
+
+      <section class="about-panel">
+        <h1>Despre PopcornIt!</h1>
+        <h2 class="h4 accent">Povestea proiectului</h2>
+        <p>PopcornIt! este un proiect școlar: o bază de date cu filme și actori, inspirată de IMDb. Scopul său este să prezinte informații despre filme în limba română, într-un singur loc și fără cont.</p>
+        <p class="mb-0">Multe descrieri de filme și biografii de actori există doar în engleză. Când varianta în română lipsește, site-ul o traduce automat și marchează textul ca atare.</p>
+      </section>
+
+      <section class="about-panel">
+        <h2 class="h4 accent mb-3">Funcționalități</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-2 g-md-3">
+          <div class="col">
+            <div class="border rounded p-3 h-100">
+              <h3 class="h6 accent">Căutare</h3>
+              <p class="mb-0">Filmele se caută după titlu, iar actorii după nume.</p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="border rounded p-3 h-100">
+              <h3 class="h6 accent">Filtrare și sortare</h3>
+              <p class="mb-0">Filmele pot fi filtrate după gen și sortate după popularitate, notă sau dată.</p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="border rounded p-3 h-100">
+              <h3 class="h6 accent">Pagini de film</h3>
+              <p class="mb-0">Descriere, notă, data lansării, regie, genuri și distribuție.</p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="border rounded p-3 h-100">
+              <h3 class="h6 accent">Pagini de actor</h3>
+              <p class="mb-0">Fotografie, data nașterii, biografie și filme.</p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="border rounded p-3 h-100">
+              <h3 class="h6 accent">Traducere automată</h3>
+              <p class="mb-0">Textele disponibile doar în engleză sunt traduse în română.</p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="border rounded p-3 h-100">
+              <h3 class="h6 accent">Orice ecran</h3>
+              <p class="mb-0">Paginile se adaptează la telefon, tabletă și calculator.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-panel mb-0">
+        <h2 class="h4 accent">Cum este construit</h2>
+        <p>Site-ul are un singur fișier HTML. Conținutul se schimbă în funcție de adresă, fără reîncărcarea paginii.</p>
+        <ul class="mb-0">
+          <li><strong>HTML:</strong> structura paginii</li>
+          <li><strong>CSS:</strong> tema, strălucirea și animațiile</li>
+          <li><strong>JavaScript:</strong> încărcarea datelor și fundalul animat</li>
+          <li><strong>Bootstrap:</strong> grila și componentele de bază</li>
+          <li><strong>Alpine.js:</strong> legătura dintre date și pagină</li>
+        </ul>
+      </section>
     </article>
 
     <!-- Pagina negăsită -->

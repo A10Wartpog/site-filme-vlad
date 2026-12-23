@@ -86,3 +86,11 @@ Screenshot: home page with the genre list open.
 ## Redesigned header (2026-12-23)
 Done: logo left, menu right, search in its own centered strip (only on Filme and Actori). One gold pill slides to the pressed menu button (CSS only; a film page keeps Filme active, an actor page Actori).
 Screenshot: home page (header and search), actors page on a phone (bottom bar), index.html header, the .tabs rules in css/style.css.
+
+## Animated background (2026-12-23)
+Done: a gold projector beam swings slowly behind every page; dust specks glow where it passes (js/background.js, one canvas, stands still with reduced motion).
+Screenshot: home page (header area with the beam), js/background.js.
+
+## Fuller About page (2026-12-23)
+Done: project story, features and how it is built, in panels over a drawn cinema hall (glowing screen, rows of seats; CSS and inline SVG).
+Screenshot: the About page (index.html#/despre) on desktop and phone.
