@@ -48,3 +48,11 @@ Screenshot: an actor page with a translated biography (for example `index.html#/
 - Translations are saved in the browser, so opening the same page again costs nothing. Take screenshots before testing many actors.
 
 Screenshot: `index.html#/actor/287` and the `translate` and `fillRomanian` functions in `js/app.js`.
+
+## Director, load more, higher translation limit
+- The movie page now shows the director.
+- The home page and search results have an "Încarcă mai multe" button for the next 20 movies.
+- A contact email in `js/config.js` (not uploaded) raises the MyMemory daily limit from about 5,000 to about 50,000 characters.
+- Reviewed with ponytail; a loading error now appears next to the button.
+
+Screenshot: a movie page showing "Regia" (for example `index.html#/film/603`), the button under the movie list, and `loadMore` in `js/app.js`.

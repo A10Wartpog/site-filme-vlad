@@ -15,7 +15,7 @@ async function tmdb(path, params = {}) {
 const CHUNK = /\S[\s\S]{0,499}(?:(?<=[.!?])(?=\s)|$)|\S[\s\S]{0,499}(?=\s)|\S+/g;
 
 async function translateChunk(text) {
-  const url = 'https://api.mymemory.translated.net/get?' + new URLSearchParams({ q: text, langpair: 'en|ro' });
+  const url = 'https://api.mymemory.translated.net/get?' + new URLSearchParams({ q: text, langpair: 'en|ro', de: TRANSLATE_EMAIL });
   const data = await (await fetch(url)).json();
   // La limita zilnică, în locul traducerii vine un avertisment în engleză.
   if (Number(data.responseStatus) !== 200 || data.quotaFinished) throw new Error('translate');
@@ -33,6 +33,9 @@ function app() {
     page: 'home',
     movies: [],
     actors: [],
+    lastPage: 1,
+    totalPages: 1,
+    loadingMore: false,
     menuOpen: false,
     movie: null,
     person: null,
@@ -75,6 +78,9 @@ function app() {
       this.translated = false;
       this.error = '';
       this.movies = [];
+      this.lastPage = 1;
+      this.totalPages = 1;
+      this.loadingMore = false;
       this.actors = [];
       this.movie = null;
       this.person = null;
@@ -102,11 +108,11 @@ function app() {
           // TMDB include aici și regizori sau alte persoane.
           this.actors = data.results.filter(p => !p.adult && p.known_for_department === 'Acting');
         } else if (this.page === 'home') {
-          const data = this.query.trim()
-            ? await tmdb('/search/movie', { query: this.query.trim() })
-            : await tmdb('/discover/movie', this.discoverParams());
+          const data = await this.fetchMovies(1);
           if (request !== this.request) return;
           this.movies = data.results;
+          // TMDB nu răspunde peste pagina 500.
+          this.totalPages = Math.min(data.total_pages, 500);
         }
       } catch (e) {
         if (request !== this.request) return;
@@ -118,6 +124,34 @@ function app() {
         else this.error = 'Nu am putut încărca datele. Verifică conexiunea la internet și cheia API.';
       }
       this.loading = false;
+    },
+
+    fetchMovies(page) {
+      return this.query.trim()
+        ? tmdb('/search/movie', { query: this.query.trim(), page })
+        : tmdb('/discover/movie', { ...this.discoverParams(), page });
+    },
+
+    async loadMore() {
+      const request = this.request;
+      this.loadingMore = true;
+      this.error = '';
+      try {
+        const data = await this.fetchMovies(this.lastPage + 1);
+        if (request !== this.request) return;
+        // Un film poate apărea pe două pagini dacă lista se schimbă între cereri.
+        const shown = new Set(this.movies.map(m => m.id));
+        this.movies.push(...data.results.filter(m => !shown.has(m.id)));
+        this.lastPage++;
+      } catch {
+        if (request !== this.request) return;
+        this.error = 'Nu am putut încărca datele. Verifică conexiunea la internet și cheia API.';
+      }
+      this.loadingMore = false;
+    },
+
+    directors(movie) {
+      return movie.credits.crew.filter(p => p.job === 'Director').map(p => p.name).join(', ');
     },
 
     // Dacă TMDB nu are textul în română, îl traducem din engleză.
