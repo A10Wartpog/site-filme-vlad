@@ -56,3 +56,9 @@ Screenshot: `index.html#/actor/287` and the `translate` and `fillRomanian` funct
 - Reviewed with ponytail; a loading error now appears next to the button.
 
 Screenshot: a movie page showing "Regia" (for example `index.html#/film/603`), the button under the movie list, and `loadMore` in `js/app.js`.
+
+## Deployment on Vercel
+- `vercel.json` creates `js/config.js` at each deploy from the Vercel environment variables `TMDB_API_KEY` and `TRANSLATE_EMAIL`, so neither is stored on GitHub. Both are still readable by visitors of the site.
+- Translation now also works when no email is set.
+
+Screenshot: `vercel.json`, and the environment variables page in Vercel (with the values hidden).

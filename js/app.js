@@ -15,7 +15,7 @@ async function tmdb(path, params = {}) {
 const CHUNK = /\S[\s\S]{0,499}(?:(?<=[.!?])(?=\s)|$)|\S[\s\S]{0,499}(?=\s)|\S+/g;
 
 async function translateChunk(text) {
-  const url = 'https://api.mymemory.translated.net/get?' + new URLSearchParams({ q: text, langpair: 'en|ro', de: TRANSLATE_EMAIL });
+  const url = 'https://api.mymemory.translated.net/get?' + new URLSearchParams({ q: text, langpair: 'en|ro', ...(TRANSLATE_EMAIL && { de: TRANSLATE_EMAIL }) });
   const data = await (await fetch(url)).json();
   // La limita zilnică, în locul traducerii vine un avertisment în engleză.
   if (Number(data.responseStatus) !== 200 || data.quotaFinished) throw new Error('translate');

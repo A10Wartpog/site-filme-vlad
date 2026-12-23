@@ -1,0 +1,4 @@
+{
+  "buildCommand": "printf \"const TMDB_API_KEY = '%s';\\nconst TRANSLATE_EMAIL = '%s';\\n\" \"$TMDB_API_KEY\" \"$TRANSLATE_EMAIL\" > js/config.js",
+  "outputDirectory": "."
+}
