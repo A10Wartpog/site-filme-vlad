@@ -17,6 +17,31 @@
 }
 
 .accent { color: var(--bs-warning); }
+
+/* Sigla: un bilet de cinema auriu. „Măștile” taie crestăturile (acolo culoarea înseamnă doar „păstrează”). */
+.ticket { display: inline-flex; line-height: 1; }
+.ticket-main, .ticket-stub {
+  --notch: transparent .3rem, #000 calc(.3rem + .5px);
+  padding: .65rem .85rem;
+  background: var(--bs-warning);
+  color: var(--bs-body-bg);
+  mask-composite: intersect;
+}
+.ticket-main {
+  border-radius: .3rem 0 0 .3rem;
+  mask-image: radial-gradient(circle at 0 50%, var(--notch)), radial-gradient(circle at 100% 0, var(--notch)), radial-gradient(circle at 100% 100%, var(--notch));
+}
+.ticket-stub {
+  border-left: 2px dashed var(--bs-body-bg);
+  border-radius: 0 .3rem .3rem 0;
+  mask-image: radial-gradient(circle at 100% 50%, var(--notch)), radial-gradient(circle at 0 0, var(--notch)), radial-gradient(circle at 0 100%, var(--notch));
+  transform-origin: 0 100%;
+  transition: transform .25s;
+}
+/* Cotorul se rupe la trecerea cu mouse-ul, la apăsare și la focus din tastatură. */
+@media (hover: hover) { .ticket:hover .ticket-stub { transform: translateX(.3rem) rotate(9deg); } }
+.ticket:active .ticket-stub, .ticket:focus-visible .ticket-stub { transform: translateX(.3rem) rotate(9deg); }
+@media (prefers-reduced-motion: reduce) { .ticket-stub { transition: none; } }
 .navbar { --bs-navbar-active-color: var(--bs-body-bg); }
 
 /* Bootstrap are galbenul butonului scris direct, nu ca variabilă. */

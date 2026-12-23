@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PopcornIt!</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.css">
   <link rel="stylesheet" href="css/style.css">
@@ -18,7 +19,9 @@
   <canvas id="background" aria-hidden="true"></canvas>
   <header class="navbar navbar-expand-md border-bottom border-warning">
     <div class="container gap-2">
-      <a class="navbar-brand accent fw-bold fs-3" href="#/" @click="query = ''">🍿 PopcornIt!</a>
+      <a class="navbar-brand ticket fw-bolder fs-4" href="#/" @click="query = ''">
+        <span class="ticket-main">PopcornIt!</span><span class="ticket-stub" aria-hidden="true">★</span>
+      </a>
       <!-- Pe telefon, meniul devine o bară fixă în partea de jos. -->
       <nav class="navbar-nav tabs" :style="{ '--tab': tab }">
         <a class="nav-link" href="#/" :class="{ active: tab === 0 }" @click="query = ''">Filme</a>

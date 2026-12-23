@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Biletul din siglă: auriu, cu crestături, linie de rupere și stea. -->
+  <path fill="#f5c518" d="M6 12H38a5 5 0 0 0 10 0H58a4 4 0 0 1 4 4V27a5 5 0 0 0 0 10V48a4 4 0 0 1-4 4H48a5 5 0 0 0-10 0H6a4 4 0 0 1-4-4V37a5 5 0 0 0 0-10V16a4 4 0 0 1 4-4Z"/>
+  <path stroke="#000" stroke-width="3" stroke-dasharray="5 4" d="M43 20V43"/>
+  <path fill="#000" d="m23 19 3.8 8.3 9 1-6.7 6.1 1.8 8.9-7.9-4.5-7.9 4.5 1.8-8.9-6.7-6.1 9-1Z"/>
+</svg>

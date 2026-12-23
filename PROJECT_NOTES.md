@@ -106,3 +106,7 @@ Screenshot: the 404 page or home page with both beams, js/background.js.
 ## Smooth scrolling (2026-12-23)
 Done: mouse-wheel scrolling glides (Lenis 1.3.32 from CDN). Dropdown lists scroll on their own; turned off for reduced motion.
 Screenshot: the Lenis script tag in index.html and the lines in js/app.js.
+
+## New logo (2026-12-23)
+Done: the header logo is a gold film ticket (CSS only) whose star stub tears off on hover; matching tab icon in favicon.svg.
+Screenshot: the header at rest and with the mouse on the logo, the browser tab, favicon.svg, the .ticket rules in css/style.css.
